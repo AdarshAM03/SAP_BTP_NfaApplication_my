@@ -1,13 +1,14 @@
 _schema-version: 3.3.0
 ID: NfaApplication
 description: A simple CAP project.
-version: 1.0.0
+version: 1.0.1
 modules:
 - name: NfaApplication-srv
   type: nodejs
   path: gen/srv
   requires:
   - name: NfaDb-db
+  - name: NfaApplication-destination-service
   - name: uaa_NfaApplication
   provides:
   - name: srv-api

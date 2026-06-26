@@ -1,6 +1,6 @@
 using db from '../db/schema';
-
-service NfaForm {
+//@(impl:'./nfa-form-service.js')
+service NfaForm  {
     @odata.draft.enabled
     entity NfaDetails                        as projection on db.NfaDetails
                                                 where
@@ -31,19 +31,18 @@ service NfaForm {
     function ApproversAction(NfaNumber: String, Action: String)                          returns String;
     function getVendorData(ProposedVendorCode: String, NfaNumber: String, round: String) returns String;
 }
-
-service NfaApproval {
-    entity NfaDetails                        as projection on db.NfaDetails
-                                                where
-                                                    Status = 'Pending For Approval'
-                                                    and exists(
-                                                        select from db.NfaWorkflowHistory
-                                                        where
-                                                                NfaWorkflowHistory.NfaNumber  = NfaDetails.NfaNumber
-                                                            and NfaWorkflowHistory.Status     = 'Pending'
-                                                            and NfaWorkflowHistory.EmployeeID = 'prem.k@peolsolutions.com'
-
-                                                    );
+//@(impl:'./nfa-approval-service.js')
+service NfaApproval  {
+    entity NfaDetails                        as projection on db.NfaDetails;
+                                                // where
+                                                //     Status = 'Pending For Approval'
+                                                //     and exists(
+                                                //         select from db.NfaWorkflowHistory
+                                                //         where
+                                                //                 NfaWorkflowHistory.NfaNumber  = NfaDetails.NfaNumber
+                                                //             and NfaWorkflowHistory.Status     = 'Pending'
+                                                //              and NfaWorkflowHistory.EmployeeID = 'prem.k@peolsolutions.com'
+                                                //     );
 
     entity NfaEventHistory                   as projection on db.NfaEventHistory;
     entity NfaVendorData                     as projection on db.NfaVendorData;

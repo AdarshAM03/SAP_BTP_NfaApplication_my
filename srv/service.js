@@ -11,8 +11,6 @@ module.exports = cds.service.impl(async function () {
     const BPA_API_KEY = process.env.API_KEY_BPA || "zjfsmNA7qc4m8kVaNyUkM7LIvaS9f9bw";
     ///dhanush gangatkar
 
-
-
     const DocumentBase = {
         securityMaterial: "AribaEvents",
         query: "realm=PEOLSOLUTIONSDSAPP-T&user=puser1&apikey=RuU300xzEClMIpw8UBalRGERG9LQZcHG&passwordAdapter=PasswordAdapter1"
@@ -32,10 +30,6 @@ module.exports = cds.service.impl(async function () {
         console.log("action call")
     })
 
-
-    
-
-
     this.on('getHrJob', async function (req) {
         //debugger
 
@@ -44,8 +38,6 @@ module.exports = cds.service.impl(async function () {
 
         // let docId = req.data.NfaNumber
         // let invitationId = req.data.invitationId;
-
-
 
         var NfaAriba = await cds.connect.to("NfaAriba");
         var NfaAribaAttachmnet = await cds.connect.to("NfaAribaAttachmnet");
@@ -59,8 +51,6 @@ module.exports = cds.service.impl(async function () {
         }
         // console.log("SourcingProjectDocsBody", SourcingProjectDocsBody)
         var AttachmentsUrlResult = await NfaAriba.post('/', AttachmentsUrlBody);
-
-
 
         const hrArray = [];
 
@@ -92,31 +82,14 @@ module.exports = cds.service.impl(async function () {
                     .replace("<alternativeId>", item.alternativeId)
                     .replace("<itemId>", item.itemId),
                 securityMaterial: AttachmentContentUrlBase.securityMaterial
-
-
             };
 
             debugger
             // Call API for each attachment
             let AttachmentContentUrlResult = await NfaAribaAttachmnet.post('/', AttachmentsContentUrlBody);
 
-
             return AttachmentContentUrlResult;
-
-
-
-
-
-
-
-
-
-
-
-
-
         }
-
     });
 
 
@@ -128,8 +101,6 @@ module.exports = cds.service.impl(async function () {
 
         // let docId = req.data.NfaNumber
         // let invitationId = req.data.invitationId;
-
-
 
         var NfaAriba = await cds.connect.to("NfaAriba");
         var NfaAribaAttachmnet = await cds.connect.to("NfaAribaAttachmnet");
@@ -143,8 +114,6 @@ module.exports = cds.service.impl(async function () {
         }
         // console.log("SourcingProjectDocsBody", SourcingProjectDocsBody)
         var AttachmentsUrlResult = await NfaAriba.post('/', AttachmentsUrlBody);
-
-
 
         const hrArray = [];
 
@@ -260,15 +229,7 @@ module.exports = cds.service.impl(async function () {
             let AttachmentContentUrlResult = await NfaAribaAttachmnet.post('/', AttachmentsContentUrlBody);
             debugger
             return AttachmentContentUrlResult;
-
-
-
-
-
             // console.log("AttachmentsUrlResult", AttachmentsUrlResult);
-
-
-
         }
 
     });
@@ -384,11 +345,11 @@ module.exports = cds.service.impl(async function () {
                     }
                 };
                 const BpaRes = await BpaDest.post('/', body);
+                
                 console.log(BpaRes);
             } else {
                 await UPDATE(NfaDetails, req.data.NfaNumber).with({ Comments: null });
                 const body = {
-
                     "executionId": nfadetupd.WorkFlowId,
                     "inputs": {
                         "nextlevel": currentApprovers[0].level + 1,
@@ -438,7 +399,7 @@ module.exports = cds.service.impl(async function () {
         }
     });
     this.on('sendForApproval', async function (req) {
-        console.log("sdjjsdkhf")
+        //console.log("sdjjsdkhf")
         try {
             let nfadetupd = await SELECT.from(NfaDetails, req.data.NfaNumber);
             await INSERT({ NfaNumber: req.data.NfaNumber, Comments: nfadetupd.Comments }).into(NfaCommentsHistory);
@@ -453,9 +414,6 @@ module.exports = cds.service.impl(async function () {
                     }
                 }
                 const BpaRes = await BpaDest.post('/workflow/rest/v1/workflow-instances', body);
-
-
-
                 await UPDATE(NfaDetails, req.data.NfaNumber).with({ Status: 'Pending For Approval', Comments: null, WorkFlowId: BpaRes.id });
                 await UPDATE(NfaWorkflowHistory).set({ Status: "Pending" }).where({ NfaNumber: req.data.NfaNumber, level: 1 });
             } else {
@@ -466,7 +424,6 @@ module.exports = cds.service.impl(async function () {
         } catch (error) {
             return false;
         }
-
     });
     this.on('validateBeforeSendForApproval', async function (req) {
         debugger

@@ -2,5 +2,7 @@
 
 # GET http://localhost:46661/odata/v4/nfa-approval/ApproversAction(NfaNumber='Doc123',Action='Reject')
 # Accept: application/json
-GET http://localhost:4004/odata/v4/NfaForm/getHrJob(NfaNumber='Doc85641604')
+GET http://localhost:44685/odata/v4/nfa-form/NfaDetails
 Accept: application/json
+
+
